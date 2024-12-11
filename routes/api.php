@@ -14,6 +14,19 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+Route::middleware('auth:api')->get('/user', function (Request $request) {
     return $request->user();
 });
+Route::post('login','API\LoginController@login');
+Route::post('register','API\LoginController@register');
+Route::get('/products/inventory', 'API\GetProductsController@getByInventoryName');
+//Route::get('/products/{id}/inventory/back', 'API\GetProductsController@backFromsalesToInv');
+Route::post('/products/{id}/quantity-from-sales','API\GetProductsController@getProductQuantityFromSales');
+Route::post('/products/{ppid}/update-last-sales-quantity','API\GetProductsController@updateLastSalesQuantity');
+Route::get('/process-products/sales-quantity','API\GetProductsController@getProductsBySalesQuantity');
+ //Route::resource('products', 'API\ProductController');
+ 
+Route::middleware('auth:api')->group(function () {
+    Route::resource('products', 'API\ProductController');
+});
+
